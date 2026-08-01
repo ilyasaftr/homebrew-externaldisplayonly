@@ -7,7 +7,7 @@ cask "external-display-only" do
   desc "Use your MacBook with an external display; built-in screen off, keyboard backlight dimmed"
   homepage "https://github.com/ilyasaftr/ExternalDisplayOnly"
 
-  depends_on macos: ">= :catalina"
+  depends_on macos: :catalina
 
   app "External Display Only.app"
 
