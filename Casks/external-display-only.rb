@@ -4,14 +4,27 @@ cask "external-display-only" do
 
   url "https://github.com/ilyasaftr/ExternalDisplayOnly/releases/download/v#{version}/External.Display.Only-#{version}.dmg"
   name "External Display Only"
-  desc "Use your MacBook with an external display; built-in screen off, keyboard backlight dimmed"
+  desc "Turn off the MacBook built-in display and keyboard backlight when docked"
   homepage "https://github.com/ilyasaftr/ExternalDisplayOnly"
+
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
 
   depends_on :macos
 
   app "External Display Only.app"
 
-  zap trash: [
-    "~/Library/Preferences/com.externaldisplayonly.app.plist",
-  ]
+  uninstall quit: "com.externaldisplayonly.app"
+
+  zap trash: "~/Library/Preferences/com.externaldisplayonly.app.plist"
+
+  caveats do
+    <<~EOS
+      External Display Only is not notarized yet, so macOS may block it on
+      first launch. If that happens, open System Settings > Privacy &
+      Security and click "Open Anyway" for External Display Only.
+    EOS
+  end
 end
