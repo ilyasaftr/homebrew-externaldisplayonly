@@ -1,0 +1,35 @@
+name: Update cask
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check latest release and bump cask
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          LATEST=$(gh api repos/ilyasaftr/ExternalDisplayOnly/releases/latest --jq .tag_name)
+          VERSION=${LATEST#v}
+          CURRENT=$(grep -m1 'version "' Casks/external-display-only.rb | sed 's/.*"\(.*\)"/\1/')
+          if [ "$VERSION" = "$CURRENT" ]; then
+            echo "Cask already at $VERSION"
+            exit 0
+          fi
+          curl -fsSL -o app.dmg "https://github.com/ilyasaftr/ExternalDisplayOnly/releases/download/v${VERSION}/External.Display.Only-${VERSION}.dmg"
+          SHA=$(sha256sum app.dmg | cut -d' ' -f1)
+          sed -i "s/^  version \".*\"/  version \"${VERSION}\"/" Casks/external-display-only.rb
+          sed -i "s/^  sha256 \".*\"/  sha256 \"${SHA}\"/" Casks/external-display-only.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "external-display-only ${VERSION}"
+          git push

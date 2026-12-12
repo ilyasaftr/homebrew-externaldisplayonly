@@ -1,0 +1,21 @@
+name: Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tap this repository
+        run: brew tap ilyasaftr/externaldisplayonly "$GITHUB_WORKSPACE"
+      - name: Audit cask
+        run: brew audit --cask --strict ilyasaftr/externaldisplayonly/external-display-only
+      - name: Style cask
+        run: brew style Casks/external-display-only.rb
