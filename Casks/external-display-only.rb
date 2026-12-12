@@ -18,9 +18,7 @@ cask "external-display-only" do
 
   uninstall quit: "com.externaldisplayonly.app"
 
-  zap trash: [
-    "~/Library/Preferences/com.externaldisplayonly.app.plist",
-  ]
+  zap trash: "~/Library/Preferences/com.externaldisplayonly.app.plist"
 
   caveats do
     <<~EOS
