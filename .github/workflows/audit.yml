@@ -14,7 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Tap this repository
-        run: brew tap ilyasaftr/externaldisplayonly "$GITHUB_WORKSPACE"
+        run: |
+          brew tap ilyasaftr/externaldisplayonly "$GITHUB_WORKSPACE"
+          brew trust ilyasaftr/externaldisplayonly
       - name: Audit cask
         run: brew audit --cask --strict ilyasaftr/externaldisplayonly/external-display-only
       - name: Style cask
