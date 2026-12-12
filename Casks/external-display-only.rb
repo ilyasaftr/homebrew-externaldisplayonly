@@ -12,7 +12,7 @@ cask "external-display-only" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :catalina"
+  depends_on :macos
 
   app "External Display Only.app"
 
