@@ -1,6 +1,6 @@
 cask "external-display-only" do
-  version "0.2.1"
-  sha256 "2295d5ba10feef4170ef1ff488066a4d9aa74cdfb53dad98431244f0f15f101b"
+  version "0.2.2"
+  sha256 "7d14d07cd127173a60e0ebbacfab2c6d547e8b963fc4ab873ca42382e25a5d96"
 
   url "https://github.com/ilyasaftr/ExternalDisplayOnly/releases/download/v#{version}/External.Display.Only-#{version}.dmg"
   name "External Display Only"
